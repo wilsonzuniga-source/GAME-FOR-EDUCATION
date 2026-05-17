@@ -320,7 +320,8 @@ function loadQuestion() {
     });
     html += '</div>';
   } else if (qd.type === 'write' || qd.type === 'fill') {
-    html += `<input type="text" class="input-answer" id="ansInput" placeholder="${qd.type === 'fill' ? 'Escribe aquí tu respuesta' : 'Escribe tu respuesta completa'}" autocomplete="off">`;
+    html += `<input type="text" class="input-answer" id="ansInput" placeholder="${qd.type === 'fill' ? 'Escribe aquí tu respuesta' : 'Escribe tu respuesta completa'}" autocomplete="off">
+      <div class="mic-row"><button id="btnMic" class="btn-mic" onclick="startVoice()" title="Responder con voz">🎤 Hablar</button></div>`;
   } else if (qd.type === 'order') {
     const word = typeof qd.answer === 'function' ? qd.answer() : 'NOMBRE';
     const letters = word.split('');
@@ -349,6 +350,28 @@ window.pickL = function (btn) {
       btn.style.display = 'none'; break;
     }
   }
+};
+
+/* ===== VOICE INPUT ===== */
+let _voiceRec = null;
+window.startVoice = function () {
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRec) { speak('Tu dispositivo no soporta reconocimiento de voz'); return; }
+  if (_voiceRec) { _voiceRec.stop(); return; }
+  const btn = $('btnMic'); if (!btn) return;
+  btn.classList.add('mic-listening'); btn.textContent = '🔴 Escuchando...';
+  _voiceRec = new SpeechRec();
+  _voiceRec.lang = 'es-MX'; _voiceRec.interimResults = false; _voiceRec.maxAlternatives = 1;
+  _voiceRec.onresult = e => {
+    const text = e.results[0][0].transcript.trim();
+    const inp = $('ansInput'); if (inp) inp.value = text;
+    btn.classList.remove('mic-listening'); btn.textContent = '✅ ' + text;
+    _voiceRec = null;
+    setTimeout(() => $('btnSubmitAnswer')?.click(), 600);
+  };
+  _voiceRec.onerror = () => { btn.classList.remove('mic-listening'); btn.textContent = '🎤 Hablar'; _voiceRec = null; speak('No te escuché, intenta de nuevo'); };
+  _voiceRec.onend = () => { btn.classList.remove('mic-listening'); if (_voiceRec) { _voiceRec = null; btn.textContent = '🎤 Hablar'; } };
+  _voiceRec.start();
 };
 
 /* ===== SUBMIT ===== */

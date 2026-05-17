@@ -99,6 +99,11 @@ body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-
 .option-btn .option-emoji{font-size:2.5rem}
 .input-answer{width:100%;padding:16px;font-size:1.2rem;border:3px solid #dfe6e9;border-radius:12px;font-family:inherit;text-align:center}
 .input-answer:focus{outline:none;border-color:var(--primary)}
+.mic-row{display:flex;justify-content:center;margin-top:14px}
+.btn-mic{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;font-size:1.15rem;font-weight:800;font-family:inherit;border:none;border-radius:50px;cursor:pointer;background:linear-gradient(135deg,#e17055,#d63031);color:#fff;box-shadow:0 4px 18px rgba(225,112,85,.4);transition:all .2s;min-height:56px}
+.btn-mic:hover{transform:translateY(-2px);box-shadow:0 6px 22px rgba(225,112,85,.55)}
+.btn-mic.mic-listening{background:linear-gradient(135deg,#d63031,#c0392b);animation:micPulse 0.8s ease-in-out infinite}
+@keyframes micPulse{0%,100%{box-shadow:0 0 0 0 rgba(214,48,49,.5)}50%{box-shadow:0 0 0 14px rgba(214,48,49,0)}}
 .order-container{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .order-slot{min-width:55px;min-height:55px;padding:10px 14px;background:#f0f0f5;border:2px dashed #ccc;border-radius:12px;font-size:1.2rem;font-weight:700;display:flex;align-items:center;justify-content:center;transition:all .2s}
 .order-slot.filled{background:rgba(0,184,148,.1);border:2px solid var(--secondary);cursor:pointer}
